@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><title>Шах и ульта</title><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="description" content="Шахматы, где у каждой фигуры есть скилл. От 2 до 4 игроков, онлайн с друзьями."><meta name="theme-color" content="#0d0f22"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png"><link rel="stylesheet" href="style.css?v=261223093503"></head>
+<body data-scr="load">
+<canvas id="cv" tabindex="0" aria-label="Доска"></canvas><div id="veil"></div>
+<div id="load"><h1>Шах и ульта</h1><div class="pb"><i></i></div><p id="loadT">Загружаю героев</p></div>
+<main id="home" hidden><div class="col"><h1>Шах и ульта</h1><p class="lead">Шахматы, где у каждой фигуры есть скилл</p>
+<nav id="menu"><button id="mRes" hidden>Продолжить партию</button><button data-go="net">Играть с друзьями</button><button data-go="bot">Против ботов</button><button data-go="hot">За одним экраном</button><button id="mHero">Герои</button><button id="mHelp">Правила</button><button id="mSet">Настройки</button><button id="mQuit" hidden>Выйти</button></nav><button id="mUpd" hidden></button></div></main>
+<section id="setup" hidden><div class="pane"><header><button class="bk" data-home>Назад</button><h2 id="suT"></h2></header>
+<div class="fld"><h3>Сколько играет</h3><div class="modes" id="suMode"></div></div>
+<div class="fld"><h3>Армия</h3><div class="seg" id="suArm"><button data-v="own">Собрать свою</button><button data-v="rnd">Случайная</button></div></div>
+<div class="fld" id="suLvB"><h3>Боты</h3><div class="seg" id="suLv"><button data-v="0">Лёгкие</button><button data-v="1">Средние</button><button data-v="2">Сильные</button></div></div>
+<div class="fld" id="suSdB"><h3>Твоя сторона</h3><div class="seg" id="suSd"></div></div>
+<div class="fld"><label class="ck"><input type="checkbox" id="suEv" checked><span>События на карте: руны, страж реки, ночь</span></label></div>
+<div id="suNet"><div class="fld"><h3>Твоё имя</h3><input id="nm" type="text" maxlength="16" autocomplete="nickname" placeholder="Как тебя зовут"></div></div>
+<div class="act"><button class="go" id="suGo"></button><button id="suBack" hidden></button></div>
+<div id="suJoin" class="fld"><h3>Есть приглашение или код?</h3><div class="row"><input id="cd" type="text" autocomplete="off" spellcheck="false" placeholder="Вставь сюда"><button id="cdGo">Войти</button></div><p class="err" id="cdE" role="alert"></p><button class="lnk" id="mDiag">Проверить связь</button></div></div></section>
+<section id="draft" hidden><header><button class="bk" id="drBack">Назад</button><h2 id="drT"></h2><div class="sp"></div><button id="drRnd">Случайно</button><button class="go" id="drGo"></button></header>
+<div id="lob" hidden></div><div id="drList"></div><div id="drInfo"></div><div id="drArmy"></div></section>
+<section id="hud" hidden><div id="foes"></div><div id="mid"><div id="turn" role="status"></div><div id="rd"></div></div><div id="tools"><button id="tCam" title="Вид сверху (V)">Вид</button><button id="tLog" title="Запись ходов (L)">Ходы</button><button id="tLink" hidden>Связь</button><button id="tMenu" title="Меню (Esc)">Меню</button></div>
+<div id="log" hidden></div><div id="me"></div><div id="card"></div><div id="emoB" hidden><button id="emoT">Фразы</button><div id="emo" hidden></div></div><div id="toast" role="status" hidden></div></section>
+<dialog id="dMenu"><h2>Пауза</h2><div class="list"><button data-close>Играть дальше</button><button id="gUndo">Отменить ход</button><button id="gDraw">Предложить ничью</button><button id="gHelp">Правила</button><button id="gSet">Настройки</button><button id="gEnd">Сдаться</button><button id="gHome">Выйти в меню</button></div></dialog>
+<dialog id="dSet"><h2>Настройки</h2><div class="opts">
+<div class="fld"><h3>Графика</h3><div class="seg" id="oQ"><button data-v="auto">Авто</button><button data-v="lux">Люкс</button><button data-v="mid">Средняя</button><button data-v="low">Низкая</button></div><p class="hint" id="oQn"></p></div>
+<div class="fld"><h3>Чёткость картинки</h3><div class="seg" id="oSc"><button data-v="0.7">70%</button><button data-v="1">100%</button><button data-v="1.4">140%</button></div></div>
+<label class="rng"><span>Музыка</span><input type="range" id="oMus" min="0" max="1" step=".05"></label><label class="rng"><span>Звуки</span><input type="range" id="oFx" min="0" max="1" step=".05"></label>
+<div class="fld"><h3>Скорость анимаций</h3><div class="seg" id="oSp"><button data-v="0.75">Кино</button><button data-v="1">Обычная</button><button data-v="1.8">Быстрая</button></div></div>
+<label class="ck"><input type="checkbox" id="oGl"><span>Значки шахматных фигур под героями</span></label><label class="ck"><input type="checkbox" id="oFoe"><span>Герои смотрят на врага, а не на тебя</span></label><label class="ck"><input type="checkbox" id="oFps"><span>Показывать FPS</span></label><button id="oFull">На весь экран</button></div><div class="act"><button class="go" data-close>Готово</button></div></dialog>
+<dialog id="dHelp" class="wide"><h2>Правила</h2><div id="helpB"></div><div class="act"><button class="go" data-close>Понятно</button></div></dialog>
+<dialog id="dPromo"><h2>Кем станет пешка?</h2><div id="promo"></div></dialog>
+<dialog id="dEnd"><img id="endI" alt=""><h2 id="endT"></h2><p id="endR"></p><div class="list"><button class="go" id="endGo"></button><button id="endArmy">Сменить армию</button><button data-close>Посмотреть доску</button><button id="endHome">В меню</button></div></dialog>
+<dialog id="dAsk"><h2 id="askT"></h2><p id="askP"></p><div class="act"><button class="go" id="askY"></button><button data-close>Отмена</button></div></dialog>
+<dialog id="dLink" class="wide"><h2>Связь</h2><div id="dLinkIn"></div><div class="act"><button class="go" data-close>Закрыть</button></div></dialog>
+<dialog id="dDiag" class="wide"><h2>Проверка связи</h2><p id="diT"></p><ul id="diL"></ul><div class="act"><button id="diC">Скопировать результат</button><button id="diA">Ещё раз</button><button class="go" data-close>Закрыть</button></div></dialog>
+<div id="fps" hidden></div><script>window.VER="261223093503"</script><script src="engine.js?v=261223093503"></script><script src="game.js?v=261223093503"></script></body></html>
